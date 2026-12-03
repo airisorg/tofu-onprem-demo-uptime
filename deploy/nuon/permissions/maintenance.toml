@@ -5,5 +5,5 @@ description          = "Ships the vendor's updates to Uptime Check. It may chang
 permissions_boundary = "./boundary.json"
 
 [[policies]]
-name     = "{{.nuon.install.id}}-uptime-check-manage"
+name     = "{{.nuon.install.id}}-uptime-check-maintenance"
 contents = "./manage.json"
