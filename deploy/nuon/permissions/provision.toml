@@ -1,0 +1,13 @@
+type                 = "provision"
+name                 = "{{.nuon.install.id}}-provision"
+display_name         = "Provision role"
+description          = "Builds Uptime Check and the install's base parts. It may change only those parts, each named or tagged for this install, and it alone may create the app's permissions boundary, once."
+permissions_boundary = "./boundary.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-uptime-check-manage"
+contents = "./manage.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-uptime-check-create-app-boundary"
+contents = "./create-app-boundary.json"

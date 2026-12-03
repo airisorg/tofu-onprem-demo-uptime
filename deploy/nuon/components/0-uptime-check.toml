@@ -1,0 +1,16 @@
+# terraform
+name              = "uptime_check"
+type              = "terraform_module"
+terraform_version = "1.11.4"
+
+[public_repo]
+repo      = "airisorg/tofu-onprem-demo-uptime"
+directory = "deploy/nuon/terraform"
+branch    = "nuon"
+
+[vars]
+install_id    = "{{.nuon.install.id}}"
+region        = "{{.nuon.install_stack.outputs.region}}"
+check_url     = "{{.nuon.install.inputs.check_url}}"
+every_minutes = "{{.nuon.install.inputs.every_minutes}}"
+app_version   = "1.0.0"

@@ -1,0 +1,14 @@
+# metadata
+version = "v1"
+
+display_name = "Uptime Check"
+description  = "Checks one web address on a schedule and keeps each result in your own AWS account: a schedule, one Lambda function and one DynamoDB table."
+readme       = """
+# Uptime Check
+
+Checks one https address every few minutes and keeps each result in a DynamoDB table in your own AWS account: when it
+ran, the status code, how long the answer took, and whether the address was up. Each result is kept for 30 days.
+
+It has no sign-in and no public address, so nothing outside your account can make it run. Open the results table in
+the DynamoDB console to see each check.
+"""

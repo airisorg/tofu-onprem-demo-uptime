@@ -1,0 +1,214 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadNetworkAndLookups",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeAvailabilityZones",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcs",
+        "logs:DescribeLogGroups",
+        "route53:GetChange"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AppTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:*"
+      ],
+      "Resource": "arn:aws:dynamodb:*:*:table/uptime-{{.nuon.install.id}}-checks"
+    },
+    {
+      "Sid": "AppLogGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:*"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/lambda/uptime-{{.nuon.install.id}}-*",
+        "arn:aws:logs:*:*:log-group:/aws/lambda/uptime-{{.nuon.install.id}}-*:*"
+      ]
+    },
+    {
+      "Sid": "AppBoundaryCreateReadDelete",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreatePolicy",
+        "iam:DeletePolicy",
+        "iam:DeletePolicyVersion",
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "iam:ListPolicyTags",
+        "iam:ListPolicyVersions",
+        "iam:TagPolicy"
+      ],
+      "Resource": "arn:aws:iam::*:policy/uptime-{{.nuon.install.id}}-app-boundary"
+    },
+    {
+      "Sid": "AppRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:DeleteRole",
+        "iam:GetRole",
+        "iam:GetRolePolicy",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListInstanceProfilesForRole",
+        "iam:ListRolePolicies",
+        "iam:ListRoleTags",
+        "iam:TagRole",
+        "iam:UntagRole",
+        "iam:UpdateRole",
+        "iam:UpdateRoleDescription"
+      ],
+      "Resource": "arn:aws:iam::*:role/uptime-{{.nuon.install.id}}-*"
+    },
+    {
+      "Sid": "AppRolesOnlyWithTheirBoundary",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRolePolicy",
+        "iam:PutRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::*:role/uptime-{{.nuon.install.id}}-*",
+      "Condition": {
+        "StringLike": {
+          "iam:PermissionsBoundary": "arn:aws:iam::*:policy/uptime-{{.nuon.install.id}}-app-boundary"
+        }
+      }
+    },
+    {
+      "Sid": "PassAppRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "arn:aws:iam::*:role/uptime-{{.nuon.install.id}}-*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": [
+            "lambda.amazonaws.com",
+            "scheduler.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AppFunctions",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:*"
+      ],
+      "Resource": "arn:aws:lambda:*:*:function:uptime-{{.nuon.install.id}}-*"
+    },
+    {
+      "Sid": "AppSchedule",
+      "Effect": "Allow",
+      "Action": [
+        "scheduler:*"
+      ],
+      "Resource": "arn:aws:scheduler:*:*:schedule/default/uptime-{{.nuon.install.id}}-*"
+    },
+    {
+      "Sid": "AwsManagedKeysThroughDynamoDBAndECR",
+      "Effect": "Allow",
+      "Action": [
+        "kms:CreateGrant",
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKey*",
+        "kms:RetireGrant"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": [
+            "dynamodb.*.amazonaws.com",
+            "ecr.*.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "CreateInstallDnsZone",
+      "Effect": "Allow",
+      "Action": [
+        "route53:CreateHostedZone"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "InstallDnsZone",
+      "Effect": "Allow",
+      "Action": [
+        "route53:ChangeTagsForResource",
+        "route53:DeleteHostedZone",
+        "route53:GetHostedZone",
+        "route53:ListResourceRecordSets",
+        "route53:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:route53:::hostedzone/*"
+    },
+    {
+      "Sid": "InstallRegistry",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:*"
+      ],
+      "Resource": "arn:aws:ecr:*:*:repository/{{.nuon.install.id}}"
+    },
+    {
+      "Sid": "InstallRegistryAccessPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreatePolicy",
+        "iam:CreatePolicyVersion",
+        "iam:DeletePolicy",
+        "iam:DeletePolicyVersion",
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "iam:ListPolicyTags",
+        "iam:ListPolicyVersions",
+        "iam:TagPolicy",
+        "iam:UntagPolicy"
+      ],
+      "Resource": "arn:aws:iam::*:policy/ecr-access-{{.nuon.install.id}}"
+    },
+    {
+      "Sid": "AttachOnlyTheRegistryAccessPolicyToNuonRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:role/{{.nuon.install.id}}-provision",
+        "arn:aws:iam::*:role/{{.nuon.install.id}}-maintenance",
+        "arn:aws:iam::*:role/{{.nuon.install.id}}-deprovision"
+      ],
+      "Condition": {
+        "ArnLike": {
+          "iam:PolicyARN": "arn:aws:iam::*:policy/ecr-access-{{.nuon.install.id}}"
+        }
+      }
+    },
+    {
+      "Sid": "ReadNuonRoleAttachments",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ListAttachedRolePolicies"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:role/{{.nuon.install.id}}-provision",
+        "arn:aws:iam::*:role/{{.nuon.install.id}}-maintenance",
+        "arn:aws:iam::*:role/{{.nuon.install.id}}-deprovision"
+      ]
+    }
+  ]
+}

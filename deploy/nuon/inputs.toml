@@ -1,0 +1,25 @@
+# inputs
+[[group]]
+name         = "check"
+display_name = "Your check"
+description  = "What to check, and how often."
+
+[[input]]
+name         = "check_url"
+display_name = "Address to check"
+description  = "The https address to check, such as https://example.com/health. Each check asks it for its page once and follows no redirect."
+group        = "check"
+type         = "string"
+default      = "https://example.com"
+required     = true
+sensitive    = false
+
+[[input]]
+name         = "every_minutes"
+display_name = "Minutes between checks"
+description  = "How many minutes between checks: 5, 15 or 60."
+group        = "check"
+type         = "string"
+default      = "5"
+required     = true
+sensitive    = false

@@ -1,0 +1,11 @@
+{
+  "name": "Uptime Check",
+  "description": "Checks one web address on a schedule and keeps every result in your own AWS account.",
+  "slug": "uptime-check",
+  "homepage_url": "https://github.com/airisorg/tofu-onprem-demo-uptime",
+  "documentation_url": "https://github.com/airisorg/tofu-onprem-demo-uptime#readme",
+  "github_url": "https://github.com/airisorg/tofu-onprem-demo-uptime",
+  "post_install_markdown": "## Uptime Check is running\n\nThe first check runs within a few minutes. Each one adds a row to the results table in your AWS account: when it ran, the status code, how long the answer took, and whether the address was up.\n\nOpen the results table (`checks_table` in this install's outputs) in the DynamoDB console to see them. To check another address or change how often, change this install's settings; the next update applies them.",
+  "copyright_markdown": "Uptime Check is a sample app, licensed under Apache-2.0.",
+  "footer_markdown": "[Source](https://github.com/airisorg/tofu-onprem-demo-uptime) | [License](https://github.com/airisorg/tofu-onprem-demo-uptime/blob/main/LICENSE)"
+}

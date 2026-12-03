@@ -1,0 +1,14 @@
+{
+  "name": "tofu-onprem-demo-uptime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uptime check: checks one web address on a schedule and keeps each result in the customer's own AWS account, shipped with Nuon.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node deploy/build.mjs"
+  }
+}
