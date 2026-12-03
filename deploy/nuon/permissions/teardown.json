@@ -190,6 +190,12 @@
         "iam:DeletePolicyVersion"
       ],
       "Resource": "arn:aws:iam::*:policy/uptime-{{.nuon.install.id}}-app-boundary"
+    },
+    {
+      "Sid": "EcrLoginForTheInstallRegistry",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
     }
   ]
 }
