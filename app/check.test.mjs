@@ -58,9 +58,9 @@ test('the item: one row per check, with a deletion time only when the release ke
   assert.equal(Object.hasOwn(itemOf('https://example.com', { ...r, up: true, reason: '' }, 0), 'reason'), false);
 });
 
-test('a run checks the stack\'s address and writes the result to the stack\'s table, and loads no AWS SDK to be tested', async () => {
+test('a run checks the module\'s address and writes the result to the module\'s table, and loads no AWS SDK to be tested', async () => {
   const puts = [];
-  const env = { CHECK_URL: 'https://example.com', TABLE_NAME: 'uptime-ChecksTable-SAMPLE', KEEP_DAYS: '30' };
+  const env = { CHECK_URL: 'https://example.com', TABLE_NAME: 'uptime-sample-checks', KEEP_DAYS: '30' };
   const r = await run({ env, put: async (input) => puts.push(input), fetchImpl: answering(200).fetchImpl, now: clock(AT, AT + 80) });
   assert.equal(r.up, true);
   assert.equal(puts.length, 1);

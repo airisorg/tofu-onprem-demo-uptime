@@ -30,7 +30,7 @@ test('the committed zip matches app/check.js (npm run build) and holds index.js 
   }
 });
 
-test('the function gets every setting the check reads, and nothing else', () => {
+test('the function gets every setting the check reads, and the version it runs', () => {
   const code = read('../app/check.js');
   const reads = [...new Set([...code.matchAll(/\benv\.([A-Z_]+)/g)].map((m) => m[1]))].sort();
   const fn = block('aws_lambda_function', 'check');
