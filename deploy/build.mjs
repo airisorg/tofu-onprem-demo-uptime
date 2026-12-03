@@ -18,7 +18,7 @@ const DOS_DATE = (1 << 5) | 1; // 1980-01-01, 00:00: the same files always make 
 const READABLE = (0o100644 << 16) >>> 0; // a regular file, rw-r--r--, so Lambda's user can read it
 
 /** A zip of `entries` ([name, bytes] pairs), stored without compression. */
-export function storedZip(entries) {
+function storedZip(entries) {
   const locals = [];
   const central = [];
   let offset = 0;
