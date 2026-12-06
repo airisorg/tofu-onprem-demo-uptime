@@ -12,6 +12,7 @@ dashboard; any tool that reads Nuon's app config can show and install it.
 | Folder | What it holds |
 |---|---|
 | `app/` | The check: one Lambda handler (`check.js`) and its tests |
+| `tofu-onprem.json` | Tofu's manifest: the one file Tofu's on-prem delivery reads first, naming the Nuon config folder ([below](#tofus-manifest)) |
 | `deploy/nuon/` | Nuon's app config: the TOML files Nuon reads from git, the roles' policies (`permissions/`), the installer settings (`installer.json`, `installer.theme.json`), and the Terraform module (`terraform/`) |
 | `deploy/build.mjs` | Builds `deploy/nuon/terraform/check.zip`, the function the module deploys, from `app/check.js` |
 
@@ -45,6 +46,15 @@ description, links to this repo, and the text a customer sees once the install i
 
 The installer's brand colour is not one of Nuon's fields, so it sits apart, in `deploy/nuon/installer.theme.json`
 (`{ "accent": "#b45309" }`). An installer that has no use for it can leave it out.
+
+### Tofu's manifest
+
+`tofu-onprem.json`, at the top of the repository, is the one file Tofu's on-prem delivery reads to deliver this app.
+It names the Nuon config folder (`deploy/nuon`), no app address (the check has no page of its own to open, so
+`appUrl` is `null`), the Regions customers may install in, and how often a customer approves: `first` asks for the
+setup plan and the app's first plan of each run, and applies the rest of that run on its own. Tofu checks the file and
+the folder it names, then lists what it will do, before anything is made. Nuon never reads it, so a push that changes
+only this file starts no Nuon run (`branch.toml` runs on `deploy/nuon/**`).
 
 ## What a customer's install makes
 
