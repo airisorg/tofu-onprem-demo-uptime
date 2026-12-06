@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "title": "Uptime Check",
+  "engine": "nuon",
+  "nuon": {
+    "configDir": "deploy/nuon",
+    "appUrl": null
+  },
+  "regions": ["us-east-1", "us-west-2"],
+  "approvals": "first"
+}
